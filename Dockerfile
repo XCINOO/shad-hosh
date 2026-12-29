@@ -3,7 +3,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-ENV VITE_BACKEND_MODE=api VITE_API_BASE_URL=/api
+ENV VITE_BACKEND_MODE=api VITE_API_BASE_URL=/api BASE_PATH=/
 RUN npm run build
 
 FROM nginx:1.27-alpine
