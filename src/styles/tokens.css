@@ -1,0 +1,157 @@
+/* Shad Hosh (شاد هوش) Design System Tokens */
+
+:root {
+  /* Brand Palette: Deep Purple, Violet, Soft Lavender */
+  --sh-brand-950: #240c4b;
+  --sh-brand-900: #3b1378;
+  --sh-brand-800: #4c1d95;
+  --sh-brand-700: #5b21b6;
+  --sh-brand-600: #6d28d9;
+  --sh-brand-500: #7c3aed;
+  --sh-brand-400: #8b5cf6;
+  --sh-brand-300: #a78bfa;
+  --sh-brand-200: #ddd6fe;
+  --sh-brand-100: #ede9fe;
+  --sh-brand-50: #f5f3ff;
+
+  /* Surfaces & Neutrals (Light Theme) */
+  --sh-bg-app: #f6f7fb;
+  --sh-bg-surface: #ffffff;
+  --sh-bg-surface-elevated: #ffffff;
+  --sh-bg-subtle: #f1f0f7;
+  --sh-bg-hover: #eeebf9;
+  --sh-bg-active: #e6e0fb;
+  --sh-bg-chat-canvas: #f3f1fa;
+  --sh-bg-bubble-in: #ffffff;
+  --sh-bg-bubble-out: #6d28d9;
+  --sh-bg-bubble-out-subtle: #ede9fe;
+
+  /* Text */
+  --sh-text-primary: #18181b;
+  --sh-text-secondary: #52525b;
+  --sh-text-muted: #71717a;
+  --sh-text-on-brand: #ffffff;
+  --sh-text-brand: #5b21b6;
+
+  /* Borders & Dividers */
+  --sh-border-subtle: #e4e4ec;
+  --sh-border-strong: #d4d2e0;
+  --sh-border-brand: #c4b5fd;
+
+  /* Semantic Colors */
+  --sh-success-bg: #ecfdf5;
+  --sh-success-text: #047857;
+  --sh-success-border: #a7f3d0;
+
+  --sh-warning-bg: #fffbeb;
+  --sh-warning-text: #b45309;
+  --sh-warning-border: #fde68a;
+
+  --sh-danger-bg: #fef2f2;
+  --sh-danger-text: #b91c1c;
+  --sh-danger-border: #fecaca;
+
+  --sh-info-bg: #eff6ff;
+  --sh-info-text: #1d4ed8;
+  --sh-info-border: #bfdbfe;
+
+  /* Typography */
+  --sh-font-sans: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --sh-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --sh-text-xs: 0.75rem;     /* 12px */
+  --sh-text-sm: 0.8125rem;   /* 13px */
+  --sh-text-base: 0.9375rem; /* 15px */
+  --sh-text-md: 1rem;        /* 16px */
+  --sh-text-lg: 1.125rem;    /* 18px */
+  --sh-text-xl: 1.375rem;    /* 22px */
+  --sh-text-2xl: 1.75rem;    /* 28px */
+
+  /* Spacing Scale */
+  --sh-space-1: 4px;
+  --sh-space-2: 8px;
+  --sh-space-3: 12px;
+  --sh-space-4: 16px;
+  --sh-space-5: 20px;
+  --sh-space-6: 24px;
+  --sh-space-8: 32px;
+  --sh-space-10: 40px;
+  --sh-space-12: 48px;
+
+  /* Radii */
+  --sh-radius-xs: 6px;
+  --sh-radius-sm: 10px;
+  --sh-radius-md: 14px;
+  --sh-radius-lg: 18px;
+  --sh-radius-xl: 24px;
+  --sh-radius-full: 9999px;
+
+  /* Lightweight Shadows (Performance-friendly) */
+  --sh-shadow-xs: 0 1px 2px rgba(24, 24, 27, 0.05);
+  --sh-shadow-sm: 0 2px 8px rgba(36, 12, 75, 0.06);
+  --sh-shadow-md: 0 8px 24px rgba(36, 12, 75, 0.10);
+  --sh-shadow-lg: 0 16px 36px rgba(24, 24, 27, 0.14);
+
+  /* Layout Dimensions & Mobile Safe Areas */
+  --sh-rail-width: 72px;
+  --sh-sidebar-width: 340px;
+  --sh-info-panel-width: 320px;
+  --sh-header-height: 60px;
+  --sh-bottom-nav-height: 64px;
+  --sh-safe-top: env(safe-area-inset-top, 0px);
+  --sh-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --sh-safe-left: env(safe-area-inset-left, 0px);
+  --sh-safe-right: env(safe-area-inset-right, 0px);
+
+  /* Z-index layers */
+  --sh-z-base: 1;
+  --sh-z-sticky: 20;
+  --sh-z-drawer: 40;
+  --sh-z-dropdown: 60;
+  --sh-z-modal: 80;
+  --sh-z-toast: 100;
+}
+
+[data-theme='dark'] {
+  --sh-bg-app: #121218;
+  --sh-bg-surface: #191922;
+  --sh-bg-surface-elevated: #21212d;
+  --sh-bg-subtle: #232331;
+  --sh-bg-hover: #2a283c;
+  --sh-bg-active: #342d52;
+  --sh-bg-chat-canvas: #14131c;
+  --sh-bg-bubble-in: #222230;
+  --sh-bg-bubble-out: #6d28d9;
+  --sh-bg-bubble-out-subtle: #2e2352;
+
+  --sh-text-primary: #f4f4f6;
+  --sh-text-secondary: #b4b4c2;
+  --sh-text-muted: #8b8b9c;
+  --sh-text-on-brand: #ffffff;
+  --sh-text-brand: #c4b5fd;
+
+  --sh-border-subtle: #2c2c3a;
+  --sh-border-strong: #3d3d50;
+  --sh-border-brand: #5b21b6;
+
+  --sh-success-bg: rgba(16, 185, 129, 0.14);
+  --sh-success-text: #6ee7b7;
+  --sh-success-border: rgba(16, 185, 129, 0.35);
+
+  --sh-warning-bg: rgba(245, 158, 11, 0.14);
+  --sh-warning-text: #fcd34d;
+  --sh-warning-border: rgba(245, 158, 11, 0.35);
+
+  --sh-danger-bg: rgba(239, 68, 68, 0.14);
+  --sh-danger-text: #fca5a5;
+  --sh-danger-border: rgba(239, 68, 68, 0.35);
+
+  --sh-info-bg: rgba(59, 130, 246, 0.14);
+  --sh-info-text: #93c5fd;
+  --sh-info-border: rgba(59, 130, 246, 0.35);
+
+  --sh-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --sh-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.30);
+  --sh-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.38);
+  --sh-shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.50);
+}

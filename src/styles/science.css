@@ -1,0 +1,105 @@
+/* "Lab notebook" theme. Loaded last: overrides tokens.css. */
+:root { --sci-amber: #ffb703; }
+:root:not([data-palette='nebula']) {
+  --sh-brand-950: #06182c; --sh-brand-900: #0a2742; --sh-brand-800: #0e3a5f;
+  --sh-brand-700: #0b5c74; --sh-brand-600: #0a7286; --sh-brand-500: #0e8fa0;
+  --sh-brand-400: #22b3bd; --sh-brand-300: #6fd3d6; --sh-brand-200: #bdeaea;
+  --sh-brand-100: #dcf4f3; --sh-brand-50: #effafa;
+  --sci-grid: rgba(14, 58, 95, 0.06);
+  --sh-bg-app: #f3f7fa; --sh-bg-subtle: #eaf1f6; --sh-bg-hover: #e2eff3;
+  --sh-bg-active: #d3ecee; --sh-bg-chat-canvas: #eef5f8;
+  --sh-bg-bubble-out: #0b5c74; --sh-bg-bubble-out-subtle: #dcf4f3;
+  --sh-text-brand: #0b5c74; --sh-border-brand: #6fd3d6;
+  --sh-border-subtle: #dbe5ec; --sh-border-strong: #c3d3de;
+}
+:root:not([data-palette='nebula'])[data-theme='dark'] {
+  --sci-grid: rgba(111, 211, 214, 0.055);
+  --sh-bg-app: #07131f; --sh-bg-surface: #0d1e2e; --sh-bg-surface-elevated: #132739;
+  --sh-bg-subtle: #132739; --sh-bg-hover: #183247; --sh-bg-active: #154052;
+  --sh-bg-chat-canvas: #091725; --sh-bg-bubble-in: #132739;
+  --sh-bg-bubble-out: #0b5c74; --sh-bg-bubble-out-subtle: #123a48;
+  --sh-text-brand: #6fd3d6; --sh-border-subtle: #1e354a; --sh-border-strong: #2c4a63;
+  --sh-border-brand: #0e8fa0;
+}
+
+/* Graph paper */
+:root:not([data-palette='nebula']) :is(body, .sh-auth-page, .sh-shell__main) {
+  background-image: linear-gradient(var(--sci-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--sci-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.sh-card { border-top: 3px solid var(--sh-brand-400); box-shadow: var(--sh-shadow-sm); }
+.sh-btn--primary:active:not(:disabled) { transform: translateY(1px); }
+:focus-visible { outline: 3px solid var(--sci-amber); outline-offset: 2px; }
+
+/* Login hero */
+:root:not([data-palette='nebula']) .sh-auth-hero {
+  background:
+    linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(150deg, var(--sh-brand-950), var(--sh-brand-800) 55%, var(--sh-brand-700));
+}
+.sci-hero__body h2 { margin: 0 0 8px; font-size: 2.3rem; line-height: 1.5; }
+.sci-hero__body p { margin: 0 0 28px; line-height: 2; max-width: 46ch; color: rgba(255,255,255,.88); }
+.sci-table {
+  list-style: none; margin: 0; padding: 0; max-width: 420px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+}
+.sci-table li {
+  aspect-ratio: 1; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 6px; border-radius: 8px;
+  border: 1.5px solid color-mix(in srgb, var(--sh-brand-300) 55%, transparent); background: color-mix(in srgb, var(--sh-brand-950) 45%, transparent);
+}
+.sci-table b { font-size: 1.7rem; color: var(--sci-amber); }
+.sci-table span { font-size: .85rem; }
+@media (max-height: 720px) { .sci-table li { aspect-ratio: auto; padding: 10px; } }
+
+/* Extra themes. The [data-theme] attribute keeps these above the lab rules. */
+:root[data-palette='forest'][data-theme] {
+  --sh-brand-950: #05210f; --sh-brand-900: #0b3b1e; --sh-brand-800: #14532d;
+  --sh-brand-700: #166534; --sh-brand-600: #15803d; --sh-brand-500: #16a34a;
+  --sh-brand-400: #4ade80; --sh-brand-300: #86efac; --sh-bg-bubble-out: #166534;
+  --sci-amber: #fde047; --sh-border-brand: #4ade80;
+}
+:root[data-palette='mars'][data-theme] {
+  --sh-brand-950: #2a0d05; --sh-brand-900: #4a1709; --sh-brand-800: #7c2d12;
+  --sh-brand-700: #9a3412; --sh-brand-600: #c2410c; --sh-brand-500: #ea580c;
+  --sh-brand-400: #fb923c; --sh-brand-300: #fdba74; --sh-bg-bubble-out: #9a3412;
+  --sci-amber: #ffd166; --sh-border-brand: #fb923c;
+}
+:root[data-palette='forest'][data-theme='light'] { --sh-text-brand: #166534; --sh-bg-hover: #e8f5ec; --sh-bg-active: #d3eeda; --sh-bg-bubble-out-subtle: #dcfce7; }
+:root[data-palette='mars'][data-theme='light'] { --sh-text-brand: #9a3412; --sh-bg-hover: #fdf0e8; --sh-bg-active: #fbe0d0; --sh-bg-bubble-out-subtle: #ffedd5; }
+:root[data-palette='forest'][data-theme='dark'] { --sh-text-brand: #86efac; --sh-bg-active: #14452a; --sh-bg-bubble-out-subtle: #123d25; }
+:root[data-palette='mars'][data-theme='dark'] { --sh-text-brand: #fdba74; --sh-bg-active: #4a2414; --sh-bg-bubble-out-subtle: #3d1e10; }
+:root[data-palette='blackhole'][data-theme] {
+  --sh-brand-950: #000000; --sh-brand-900: #0a0500; --sh-brand-800: #1c0d00;
+  --sh-brand-700: #7a3d00; --sh-brand-600: #a85400; --sh-brand-500: #d97706;
+  --sh-brand-400: #f59e0b; --sh-brand-300: #fbbf24; --sh-bg-app: #000000;
+  --sh-bg-surface: #0a0a0c; --sh-bg-surface-elevated: #121215; --sh-bg-subtle: #141418;
+  --sh-bg-hover: #1d1c20; --sh-bg-active: #2b1d08; --sh-bg-chat-canvas: #000000;
+  --sh-bg-bubble-in: #141418; --sh-bg-bubble-out: #7a3d00; --sh-bg-bubble-out-subtle: #2b1d08;
+  --sh-text-brand: #fbbf24; --sh-border-subtle: #222226; --sh-border-strong: #35353b;
+  --sh-border-brand: #d97706; --sci-grid: rgba(255, 255, 255, 0.04);
+}
+.sci-palettes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 16px; }
+.sci-palettes button {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px;
+  border-radius: var(--sh-radius-full); border: 1.5px solid var(--sh-border-strong);
+  background: var(--sh-bg-surface); color: var(--sh-text-primary); font-size: var(--sh-text-xs);
+}
+.sci-palettes button[aria-pressed='true'] { border-color: var(--sh-brand-500); background: var(--sh-bg-active); font-weight: 700; }
+.sci-palettes i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--sh-border-strong); }
+
+/* One look for every tab row. */
+.sci-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; flex-shrink: 0; }
+.sci-tabs > button { flex-shrink: 0; }
+
+.sci-option { margin-top: 16px; }
+.sci-option h2 { margin: 0 0 12px; font-size: var(--sh-text-md); }
+.sci-option img { display: block; max-width: 180px; max-height: 120px; border-radius: var(--sh-radius-sm); margin: 0 auto 12px; }
+.sci-file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.sci-option label:focus-within { outline: 3px solid var(--sci-amber); }
+
+/* Let pages shrink to the screen, so wide tab rows scroll instead of pushing the page sideways. */
+.sh-shell__main > main, .sh-shell__main > main > * { min-width: 0; }

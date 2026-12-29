@@ -1,0 +1,170 @@
+@import '@fontsource/vazirmatn/400.css';
+@import '@fontsource/vazirmatn/500.css';
+@import '@fontsource/vazirmatn/600.css';
+@import '@fontsource/vazirmatn/700.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--sh-font-sans);
+  font-size: var(--sh-text-base);
+  line-height: 1.6;
+  color: var(--sh-text-primary);
+  background-color: var(--sh-bg-app);
+  direction: rtl;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Icons are fixed-size glyphs: as flex items they must never be squeezed by long text next to them. */
+svg.lucide {
+  flex-shrink: 0;
+}
+
+/* Mixed Persian / English text helper */
+.bidi-auto {
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+.ltr-inline {
+  direction: ltr;
+  unicode-bidi: embed;
+  display: inline-block;
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid var(--sh-brand-500);
+  outline-offset: 2px;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sh-border-strong);
+  border-radius: var(--sh-radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sh-text-muted);
+}
+
+@keyframes sh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sh-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Skip link: invisible until it receives keyboard focus. */
+.sh-skip-link {
+  position: fixed;
+  top: 8px;
+  inset-inline-start: 8px;
+  z-index: 1000;
+  padding: 8px 14px;
+  border-radius: var(--sh-radius-sm);
+  background: var(--sh-brand-700);
+  color: #fff;
+  font-size: var(--sh-text-sm);
+  transform: translateY(-200%);
+}
+.sh-skip-link:focus {
+  transform: none;
+}
+
+/* Low-end devices: skip layout/paint work for off-screen conversation rows (message rows are left alone: heights must be exact for scroll-to-bottom). */
+.sh-conv-item {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 72px;
+}
+
+/* Respect the user's "reduce motion" setting (also saves battery on weak GPUs). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Touch targets: at least 40px on coarse pointers. */
+@media (pointer: coarse) {
+  .sh-icon-btn {
+    min-width: 40px;
+    min-height: 40px;
+  }
+}

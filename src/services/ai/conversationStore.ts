@@ -1,0 +1,45 @@
+import { storageService } from '@/services/storage/storageService';
+import type { AIChatMessage, AIConversation, AIForwardedMessage } from './types';
+import type { UUID } from '@/types/common.types';
+
+/**
+ * Per-user AI conversation persistence. Uses the existing storageService
+ * (localStorage in dev, backend store in API mode) — no second database.
+ * One canonical «معلم هوشمند» thread per user keeps history continuous.
+ */
+const KEY_PREFIX = 'ai_conversation_';
+export const AI_CONVERSATION_ID = 'ai-teacher-thread';
+const MAX_MESSAGES = 200;
+
+function key(userId: UUID): string {
+  return `${KEY_PREFIX}${userId}`;
+}
+
+export function loadAIConversation(userId: UUID): AIConversation | null {
+  return storageService.getItem<AIConversation | null>(key(userId), null);
+}
+
+export function saveAIConversation(conv: AIConversation): void {
+  storageService.setItem(key(conv.userId), {
+    ...conv,
+    messages: conv.messages.slice(-MAX_MESSAGES),
+  });
+}
+
+export function clearAIConversation(userId: UUID): void {
+  storageService.setItem(key(userId), null);
+}
+
+export function newAIMessage(
+  role: AIChatMessage['role'],
+  text: string,
+  forwarded?: AIForwardedMessage[],
+): AIChatMessage {
+  return {
+    id: `aimsg-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    role,
+    text,
+    createdAt: new Date().toISOString(),
+    ...(forwarded?.length ? { forwarded } : {}),
+  };
+}
