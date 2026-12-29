@@ -5,7 +5,7 @@ import path from 'node:path';
 export default defineConfig({
   // GitHub Pages serves this project from /shad-hosh/, not the domain root.
   // Vite uses this prefix for generated JS, CSS, and public assets.
-  base: '/shad-hosh/',
+  base: process.env.BASE_PATH || '/shad-hosh/', // Docker sets BASE_PATH=/
   plugins: [react()],
   resolve: {
     alias: {
