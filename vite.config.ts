@@ -17,14 +17,11 @@ export default defineConfig({
     sourcemap: false,
     rollupOptions: {
       output: {
-        // Function form: the object form missed `react-dom/client`, leaving ~190 KB of React inside the
-        // app entry chunk so every app update re-downloaded the whole runtime. Stable library chunks
-        // stay cached across deployments (important on slow connections). react+react-dom share a
-        // chunk on purpose: react-router and lucide depend on it, never the other way round.
+        // Keep stable vendor chunks cached across deployments.
         manualChunks(id) {
           if (!id.includes('node_modules')) return undefined;
-          if (/node_modules\\/(react|react-dom|scheduler)\\//.test(id)) return 'react';
-          if (/node_modules\\/(react-router|react-router-dom|cookie|set-cookie-parser)\\//.test(id)) {
+          if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'react';
+          if (/node_modules\/(react-router|react-router-dom|cookie|set-cookie-parser)\//.test(id)) {
             return 'vendor';
           }
           if (id.includes('node_modules/lucide-react')) return 'icons';
