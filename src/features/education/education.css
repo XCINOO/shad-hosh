@@ -1,0 +1,62 @@
+/* Phase 4 education module — small shared helpers only; glass style comes from sh-card/sh-btn. */
+
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.edu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.edu-meta {
+  font-size: var(--sh-text-xs);
+  color: var(--sh-text-muted);
+}
+
+.edu-label {
+  font-size: var(--sh-text-xs);
+  color: var(--sh-text-secondary);
+  font-weight: 600;
+}
+
+/* Weekly schedule: 7 day columns on desktop, stacked rows on narrow screens. */
+.edu-schedule {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(120px, 1fr));
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.edu-day {
+  min-width: 120px;
+  background: var(--sh-bg-subtle);
+  border: 1px solid var(--sh-border-subtle);
+  border-radius: var(--sh-radius-sm);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.edu-slot {
+  background: var(--sh-bg-card, #fff);
+  border: 1px solid var(--sh-border-subtle);
+  border-radius: var(--sh-radius-sm);
+  padding: 6px 8px;
+  font-size: var(--sh-text-xs);
+}
+
+@media (max-width: 720px) {
+  .edu-schedule {
+    grid-template-columns: 1fr;
+  }
+  .edu-day {
+    min-width: 0;
+  }
+}
