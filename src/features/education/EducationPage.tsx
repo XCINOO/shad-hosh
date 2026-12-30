@@ -1,6 +1,6 @@
 import { schoolLabel } from '@/utils/schoolLabel';
 import { useSwipeTabs } from '@/hooks/useSwipeTabs';
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   BookOpen,
@@ -45,6 +45,13 @@ export const EducationPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const rawTab = searchParams.get('tab') as EduTab | null;
   const activeTab: EduTab = TABS.some((t) => t.id === rawTab) ? (rawTab as EduTab) : 'classes';
+
+  // Load education data only when an authorized user opens this route.
+  useEffect(() => {
+    if (user && hasPermission(user, 'access_education')) {
+      void edu.refresh();
+    }
+  }, [user, edu.refresh]);
 
   const canSeeGrades = hasPermission(user, 'view_gradebook');
   const visibleTabs = useMemo(() => TABS.filter((t) => t.id !== 'grades' || canSeeGrades), [canSeeGrades]);
