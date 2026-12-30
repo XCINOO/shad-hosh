@@ -209,7 +209,7 @@ export const ResourcesPanel: React.FC = () => {
             </label>
           </div>
           <span className="edu-meta" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <FileText size={13} /> در حالت نمایشی (Mock) فقط اطلاعات فایل ذخیره می‌شود؛ آپلود واقعی با اتصال بک‌اند فعال می‌شود.
+            <FileText size={13} /> فعلاً فقط نام و حجم فایل ذخیره می‌شود؛ محتوای فایل آپلود نمی‌شود.
           </span>
         </div>
       </ModalDialog>
