@@ -8,15 +8,36 @@ import type { UUID } from '@/types/common.types';
  * One canonical «معلم هوشمند» thread per user keeps history continuous.
  */
 const KEY_PREFIX = 'ai_conversation_';
-export const AI_CONVERSATION_ID = 'ai-teacher-thread';
 const MAX_MESSAGES = 200;
+
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+/** Generate the UUID required by the authenticated backend and AI Engine. */
+export function createAIConversationId(): UUID {
+  return crypto.randomUUID() as UUID;
+}
 
 function key(userId: UUID): string {
   return `${KEY_PREFIX}${userId}`;
 }
 
 export function loadAIConversation(userId: UUID): AIConversation | null {
-  return storageService.getItem<AIConversation | null>(key(userId), null);
+  const saved = storageService.getItem<AIConversation | null>(key(userId), null);
+  if (!saved) return null;
+
+  // Migrate conversations created by older builds that used a literal
+  // thread name instead of a UUID. Keep their messages/history.
+  if (!UUID_PATTERN.test(saved.id)) {
+    const migrated: AIConversation = {
+      ...saved,
+      id: createAIConversationId(),
+      updatedAt: new Date().toISOString(),
+    };
+    saveAIConversation(migrated);
+    return migrated;
+  }
+
+  return saved;
 }
 
 export function saveAIConversation(conv: AIConversation): void {
