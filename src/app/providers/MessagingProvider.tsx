@@ -367,8 +367,28 @@ export const MessagingProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     let source: EventSource | null = null;
     let attempt = 0;
     let reconnectTimer: ReturnType<typeof setTimeout> | undefined;
+    let conversationsRefreshTimer: ReturnType<typeof setTimeout> | undefined;
+    let notificationsRefreshTimer: ReturnType<typeof setTimeout> | undefined;
     let hadConnection = false;
     setConnectionStatus('reconnecting');
+
+    // Coalesce bursts of realtime events into one list refresh per window.
+    // The open conversation's message history remains independently reconciled.
+    const scheduleConversationsRefresh = () => {
+      if (conversationsRefreshTimer) clearTimeout(conversationsRefreshTimer);
+      conversationsRefreshTimer = setTimeout(() => {
+        conversationsRefreshTimer = undefined;
+        void refreshConversations();
+      }, 120);
+    };
+
+    const scheduleNotificationsRefresh = () => {
+      if (notificationsRefreshTimer) clearTimeout(notificationsRefreshTimer);
+      notificationsRefreshTimer = setTimeout(() => {
+        notificationsRefreshTimer = undefined;
+        void refreshNotifications();
+      }, 350);
+    };
 
     const refetchOpenConversation = (conversationId: string | undefined) => {
       // Only conversations the user actually opened are re-fetched; the rest
@@ -384,7 +404,7 @@ export const MessagingProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
       void repositories.messaging
         .markRead(conversationId as UUID)
-        .then(() => refreshConversations())
+        .then(() => scheduleConversationsRefresh())
         .catch(() => undefined);
     };
 
@@ -447,13 +467,13 @@ export const MessagingProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         }
         switch (event.type) {
           case 'message.created':
-            void refreshConversations();
-            void refreshNotifications();
+            scheduleConversationsRefresh();
+            scheduleNotificationsRefresh();
             refetchOpenConversation(event.conversationId);
             acknowledgeIfViewing(event.conversationId);
             break;
           case 'message.updated':
-            void refreshConversations();
+            scheduleConversationsRefresh();
             refetchOpenConversation(event.conversationId);
             break;
           case 'message.deleted': {
@@ -470,14 +490,14 @@ export const MessagingProvider: React.FC<{ children: React.ReactNode }> = ({ chi
                 return changed ? next : prev;
               });
             }
-            void refreshConversations();
+            scheduleConversationsRefresh();
             break;
           }
           case 'conversation.updated':
-            void refreshConversations();
+            scheduleConversationsRefresh();
             break;
           case 'conversation.members_changed': {
-            void refreshConversations();
+            scheduleConversationsRefresh();
             // If OUR membership changed, re-subscribe so the server-side
             // conversation snapshot includes/excludes it immediately.
             const p = event.payload as
@@ -495,7 +515,7 @@ export const MessagingProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           case 'read.updated':
             if (event.payload?.profileId === user.id) {
               // Our own read position moved on another device: update badges.
-              void refreshConversations();
+              scheduleConversationsRefresh();
             } else {
               // Someone else read this chat: re-fetch so our messages get their read ticks.
               refetchOpenConversation(event.conversationId);
@@ -519,6 +539,8 @@ export const MessagingProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     return () => {
       closed = true;
       if (reconnectTimer) clearTimeout(reconnectTimer);
+      if (conversationsRefreshTimer) clearTimeout(conversationsRefreshTimer);
+      if (notificationsRefreshTimer) clearTimeout(notificationsRefreshTimer);
       source?.close();
       source = null;
     };
