@@ -551,36 +551,81 @@ export const MessagingProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         poll: options?.poll,
       };
 
-      // The stored copy is authoritative (server-assigned id, sender name/role).
-      const newMessage = (await repositories.messaging.saveMessage(draft)) ?? draft;
-
+      // Optimistic UI: render the draft immediately instead of making the
+      // sender wait for the full API/database round trip.
       setMessagesByConv((prev) => {
         const current = prev[conversationId] ?? EMPTY_MESSAGES_ENTRY;
         return {
           ...prev,
           [conversationId]: {
             ...current,
-            items: [...current.items, newMessage],
+            items: [...current.items.filter((m) => m.id !== draft.id), draft],
           },
         };
       });
-
       setConversations((prev) =>
         prev
           .map((c) =>
             c.id === conversationId
               ? {
                   ...c,
-                  lastMessagePreview: newMessage.text || 'پیوست ارسال شد',
-                  lastMessageAt: newMessage.createdAt,
+                  lastMessagePreview: draft.text || 'پیوست ارسال شد',
+                  lastMessageAt: draft.createdAt,
                   unreadCount: 0,
                 }
               : c,
           )
           .sort((a, b) => b.lastMessageAt.localeCompare(a.lastMessageAt)),
       );
+
+      try {
+        // The server copy is authoritative (server id and sender identity).
+        const newMessage = (await repositories.messaging.saveMessage(draft)) ?? draft;
+        setMessagesByConv((prev) => {
+          const current = prev[conversationId] ?? EMPTY_MESSAGES_ENTRY;
+          const withoutDraft = current.items.filter((m) => m.id !== draft.id);
+          // Realtime may have refreshed the server row before this POST
+          // resolves. Avoid inserting that same row a second time.
+          const alreadyPresent = withoutDraft.some((m) => m.id === newMessage.id);
+          return {
+            ...prev,
+            [conversationId]: {
+              ...current,
+              items: alreadyPresent ? withoutDraft : [...withoutDraft, newMessage],
+            },
+          };
+        });
+        setConversations((prev) =>
+          prev
+            .map((c) =>
+              c.id === conversationId
+                ? {
+                    ...c,
+                    lastMessagePreview: newMessage.text || 'پیوست ارسال شد',
+                    lastMessageAt: newMessage.createdAt,
+                    unreadCount: 0,
+                  }
+                : c,
+            )
+            .sort((a, b) => b.lastMessageAt.localeCompare(a.lastMessageAt)),
+        );
+      } catch (error) {
+        // Do not leave a phantom message in the timeline when the API rejects it.
+        setMessagesByConv((prev) => {
+          const current = prev[conversationId] ?? EMPTY_MESSAGES_ENTRY;
+          return {
+            ...prev,
+            [conversationId]: {
+              ...current,
+              items: current.items.filter((m) => m.id !== draft.id),
+            },
+          };
+        });
+        void refreshConversations();
+        throw error;
+      }
     },
-    [user],
+    [user, refreshConversations],
   );
 
   const editMessage = useCallback(
