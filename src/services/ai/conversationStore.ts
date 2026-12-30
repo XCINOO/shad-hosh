@@ -10,6 +10,10 @@ import type { UUID } from '@/types/common.types';
 const KEY_PREFIX = 'ai_conversation_';
 const MAX_MESSAGES = 200;
 
+// Backward-compatible test/legacy fixture ID. Production sessions always use
+// createAIConversationId(); this value is a valid UUID, never a descriptive slug.
+export const AI_CONVERSATION_ID = '00000000-0000-4000-8000-000000000001' as UUID;
+
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 /** Generate the UUID required by the authenticated backend and AI Engine. */
