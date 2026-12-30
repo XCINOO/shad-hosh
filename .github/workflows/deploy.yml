@@ -18,7 +18,7 @@ jobs:
     env:
       # Production Pages must use the live backend; never silently publish mock OTP.
       VITE_BACKEND_MODE: api
-      VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL || 'https://api.xcinoo.ir' }}
+      VITE_API_BASE_URL: https://api.xcinoo.ir
       # Custom domain serves from the root, not /shad-hosh/.
       BASE_PATH: /
     steps:
