@@ -3,7 +3,7 @@ import { useAuth } from './AuthProvider';
 import { buildAIContext } from '@/services/ai/context/orchestrator';
 import { createAIService } from '@/services/ai/mockAdapter';
 import {
-  AI_CONVERSATION_ID,
+  createAIConversationId,
   clearAIConversation,
   loadAIConversation,
   newAIMessage,
@@ -114,7 +114,7 @@ export const AIAssistantProvider: React.FC<{ children: React.ReactNode }> = ({ c
       const base: AIConversation =
         conversation ??
         ({
-          id: AI_CONVERSATION_ID,
+          id: createAIConversationId(),
           userId: user.id,
           messages: [],
           createdAt: new Date().toISOString(),
