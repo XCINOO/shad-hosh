@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { repositories } from '@/data/repositories';
 import { hasPermission } from '@/permissions/permissionChecker';
 import { useAuth } from './AuthProvider';
@@ -77,10 +77,6 @@ export const EducationProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       setIsLoading(false);
     }
   }, [user?.id, user?.role, user?.schoolId]);
-
-  useEffect(() => {
-    void refresh();
-  }, [refresh]);
 
   const value = useMemo<EducationContextValue>(() => {
     const isClassTeacher = (cls: SchoolClass) => Boolean(user && cls.teacherIds.includes(user.id));
