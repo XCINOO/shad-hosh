@@ -59,7 +59,9 @@ function readEnv(key: 'VITE_API_BASE_URL'): string {
 }
 
 export function normalizeBaseUrl(raw: string): string {
-  return raw.trim().replace(/\/+$/, '');
+  const base = raw.trim().replace(/\/+$/, '');
+  // A bare host (`api.example.com`) would be requested as a path under the current site.
+  return /^[a-z0-9-]+(\.[a-z0-9-]+)+(:\d+)?(\/|$)/i.test(base) ? `https://${base}` : base;
 }
 
 /** Builds the request URL. Supports absolute (`https://api.x`) and same-origin relative (`/api`) base URLs. */

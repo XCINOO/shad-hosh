@@ -2,6 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import { getCreatableCategories } from '@/permissions/permissionChecker';
 import { APP_CONFIG } from '@/config/app.config';
 import { backendMode, repositories } from '@/data/repositories';
+import { getApiBaseUrl } from '@/services/api/apiClient';
 import { useToast } from './ToastProvider';
 import { storageService } from '@/services/storage/storageService';
 import {
@@ -356,7 +357,7 @@ export const MessagingProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       setConnectionStatus('offline');
       return;
     }
-    const base = (import.meta.env?.VITE_API_BASE_URL as string | undefined)?.replace(/\/+$/, '');
+    const base = getApiBaseUrl();
     if (!base) {
       setConnectionStatus('offline');
       return;
