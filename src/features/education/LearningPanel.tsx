@@ -5,6 +5,7 @@ import { useEducation } from '@/app/providers/EducationProvider';
 import { repositories } from '@/data/repositories';
 import { EmptyState } from '@/components/common/EmptyState';
 import { LoadingState } from '@/components/common/LoadingState';
+import { syncLearnerState } from '@/services/learning/learningStore';
 import { buildLearningProfile } from '@/services/learning/profile';
 import { assessSubjects } from '@/services/learning/assessment';
 import { getLearningPrefs, setExplanationStyle, updateLearningPrefs } from '@/services/learning/adaptive';
@@ -81,9 +82,23 @@ export const LearningPanel: React.FC = () => {
     if (user) setPlan(getStudyPlan(user.id));
   }, [user]);
 
+  // Editing waits for the server copy, so a fresh device cannot overwrite it.
+  const [syncedFor, setSyncedFor] = useState('');
+  const [syncFailed, setSyncFailed] = useState(false);
+
   useEffect(() => {
-    reloadPlan();
-    if (user) setPrefs(getLearningPrefs(user.id));
+    if (!user) return;
+    let cancelled = false;
+    void syncLearnerState(user.id).then((ok) => {
+      if (cancelled) return;
+      reloadPlan();
+      setPrefs(getLearningPrefs(user.id));
+      setSyncFailed(!ok);
+      setSyncedFor(user.id);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [user?.id, reloadPlan]);
 
   // Teacher insights: load gradebook for the selected own class.
@@ -218,7 +233,11 @@ export const LearningPanel: React.FC = () => {
         ))}
       </div>
 
-      {edu.isLoading ? (
+      {syncFailed && (
+        <p role="status">همگام‌سازی با سرور انجام نشد؛ تغییرات فعلاً روی همین دستگاه می‌ماند.</p>
+      )}
+
+      {edu.isLoading || syncedFor !== user.id ? (
         <LoadingState label="در حال تحلیل داده‌های یادگیری..." />
       ) : isStudent ? (
         <>

@@ -2,6 +2,7 @@ import { repositories } from '@/data/repositories';
 import { buildLearningProfile } from '@/services/learning/profile';
 import { getLearningPrefs } from '@/services/learning/adaptive';
 import { getStudyPlan } from '@/services/learning/studyPlan';
+import { syncLearnerState } from '@/services/learning/learningStore';
 import type { UserProfile } from '@/types/user.types';
 import type { AIContextBundle } from '../types';
 
@@ -26,6 +27,7 @@ export async function collectLearningContext(user: UserProfile): Promise<AIConte
     classes,
     schedule,
   });
+  await syncLearnerState(user.id);
   const prefs = getLearningPrefs(user.id);
   const plan = getStudyPlan(user.id);
   const today = new Date().toISOString().slice(0, 10);
