@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # Production Pages must use the live backend; never silently publish mock OTP.
-      VITE_BACKEND_MODE: ${{ vars.VITE_BACKEND_MODE || 'api' }}
+      VITE_BACKEND_MODE: api
       VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL || 'https://shad-hosh-backend-production.up.railway.app' }}
     steps:
       - name: Checkout repository
