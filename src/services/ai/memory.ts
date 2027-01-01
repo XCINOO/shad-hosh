@@ -259,7 +259,7 @@ export function memoryBackend(userId: UUID): IMemoryBackend {
 // ---------- Extraction heuristics (mock-mode; real extraction belongs to the AI backend) ----------
 
 const STYLE_RE = /(?:همیشه|همواره|ترجیح می‌دهم|ترجیح میدم|دوست دارم).{0,60}(ساده|آسان|سلسله‌مراتب|مرحله‌به‌مرحله|با مثال|با تمرین|پیشرفته).{0,40}(توضیح|آموزش|بگو)/;
-const GOAL_RE = /(هدفم اینه|هدفم این است|می‌خوام یاد بگیرم|می خواهم یاد بگیرم|برنامه دارم)\s+(.{3,80})/;
+const GOAL_RE = /(هدفم اینه|هدفم این است|می‌خوام|می خواهم|برنامه دارم)\s+(.{3,80})/;
 const STRUGGLE_RE = /(در|تو)\s+(.{2,30})\s+(ضعیف هستم|ضعیفم|ضعیف|مشکل دارم|نمی‌فهمم|سخت میاد|دشوار است)/;
 
 /** Extract durable facts from one user message. Conservative: only explicit statements. */
@@ -275,7 +275,7 @@ export function extractMemoriesFromUserText(text: string): AIMemoryInput[] {
     });
   }
   const goal = GOAL_RE.exec(t);
-  if (goal) {
+  if (goal && /(?:یاد بگیرم|بهتر کنم|پیشرفت کنم|قبول شوم|تسلط پیدا کنم|مطالعه کنم|تمرین کنم|بخوانم|یادگیری)/.test(goal[2]!)) {
     out.push({
       memoryType: 'educational', category: 'goal',
       content: `هدف کاربر: ${goal[2]!.trim()}`,
