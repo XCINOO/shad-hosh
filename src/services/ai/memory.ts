@@ -258,9 +258,9 @@ export function memoryBackend(userId: UUID): IMemoryBackend {
 
 // ---------- Extraction heuristics (mock-mode; real extraction belongs to the AI backend) ----------
 
-const STYLE_RE = /(همیشه|همواره)?\s*(ساده|آسان|سلسله‌مراتب|مرحله‌به‌مرحله|با مثال|با تمرین|پیشرفته)\s*(توضیح|توضیح بده|بگو|آموزش)/;
-const GOAL_RE = /(می‌خوام|می خواهم|هدفم اینه|هدفم این است)\s+(.{3,80})/;
-const STRUGGLE_RE = /(در|تو)\s+(.{2,30})\s+(ضعیف|مشکل دارم|نمی‌فهمم|سخت میاد|دشوار)/;
+const STYLE_RE = /(?:همیشه|همواره|ترجیح می‌دهم|ترجیح میدم|دوست دارم).{0,60}(ساده|آسان|سلسله‌مراتب|مرحله‌به‌مرحله|با مثال|با تمرین|پیشرفته).{0,40}(توضیح|آموزش|بگو)/;
+const GOAL_RE = /(هدفم اینه|هدفم این است|می‌خوام یاد بگیرم|می خواهم یاد بگیرم|برنامه دارم)\s+(.{3,80})/;
+const STRUGGLE_RE = /(در|تو)\s+(.{2,30})\s+(ضعیف هستم|ضعیفم|ضعیف|مشکل دارم|نمی‌فهمم|سخت میاد|دشوار است)/;
 
 /** Extract durable facts from one user message. Conservative: only explicit statements. */
 export function extractMemoriesFromUserText(text: string): AIMemoryInput[] {
