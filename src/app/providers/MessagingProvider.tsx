@@ -458,7 +458,34 @@ export const MessagingProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         let event: {
           type?: string;
           conversationId?: string;
-          payload?: { messageId?: string; profileId?: string } | null;
+          payload?: {
+            messageId?: string;
+            profileId?: string;
+            message?: {
+              id: string;
+              conversationId: string;
+              senderId: string;
+              senderName: string;
+              senderRole: string;
+              text: string;
+              createdAt: string;
+              editedAt?: string;
+              status: 'sent' | 'read';
+              readBy?: string[];
+              replyTo?: MessageReplyPreview;
+              attachments?: Array<{
+                fileId: string;
+                kind: 'image' | 'document' | 'video';
+                name: string;
+                mimeType: string;
+                sizeBytes: number;
+                hasThumbnail?: boolean;
+              }>;
+              poll?: MessagePoll;
+              isPinned?: boolean;
+              isSystemEvent?: boolean;
+            };
+          } | null;
         };
         try {
           event = JSON.parse(msg.data) as typeof event;
@@ -466,12 +493,46 @@ export const MessagingProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           return;
         }
         switch (event.type) {
-          case 'message.created':
+          case 'message.created': {
             scheduleConversationsRefresh();
             scheduleNotificationsRefresh();
-            refetchOpenConversation(event.conversationId);
-            acknowledgeIfViewing(event.conversationId);
+            const conversationId = event.conversationId;
+            const dto = event.payload?.message;
+            if (conversationId && dto && messagesRef.current[conversationId]) {
+              // The server already authorized, persisted and mapped this message.
+              // Insert it directly instead of issuing another REST history request.
+              const incoming: Message = {
+                ...dto,
+                senderRole: dto.senderRole as Message['senderRole'],
+                attachments: dto.attachments?.map((attachment) => ({
+                  id: attachment.fileId,
+                  kind: attachment.kind === 'image' ? 'image' : 'file',
+                  name: attachment.name,
+                  mimeType: attachment.mimeType,
+                  sizeBytes: attachment.sizeBytes,
+                  hasThumbnail: attachment.hasThumbnail,
+                })),
+              };
+              setMessagesByConv((prev) => {
+                const current = prev[conversationId];
+                if (!current) return prev;
+                const byId = new Map(current.items.map((item) => [item.id, item]));
+                byId.set(incoming.id, incoming);
+                return {
+                  ...prev,
+                  [conversationId]: {
+                    ...current,
+                    items: [...byId.values()].sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
+                  },
+                };
+              });
+            } else {
+              // Compatibility fallback for older event payloads or unopened chats.
+              refetchOpenConversation(conversationId);
+            }
+            acknowledgeIfViewing(conversationId);
             break;
+          }
           case 'message.updated':
             scheduleConversationsRefresh();
             refetchOpenConversation(event.conversationId);
